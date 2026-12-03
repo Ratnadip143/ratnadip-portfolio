@@ -61,6 +61,7 @@ ratnadip-portfolio/
 │   ├── Resume.pdf
 │   └── ... (section backgrounds, certificates & media assets)
 └── package.json
+```
 
 ---
 
@@ -68,7 +69,7 @@ ratnadip-portfolio/
 
 1. **Clone the repository**
    ```bash
-   git clone [https://github.com/Ratnadip143/ratnadip-portfolio.git](https://github.com/Ratnadip143/ratnadip-portfolio.git)
+   git clone https://github.com/Ratnadip143/ratnadip-portfolio.git
    cd ratnadip-portfolio
    ```
 
@@ -87,6 +88,9 @@ ratnadip-portfolio/
 
 <div align="center">
 
-Built with ❤️ by **[Ratnadip Roy](https://github.com/Ratnadip143)**
+Built with ❤️ by **Ratnadip Roy**
+
+[![GitHub](https://img.shields.io/badge/Ratnadip_Roy-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ratnadip143)
 
 </div>
+
