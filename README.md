@@ -61,3 +61,32 @@ ratnadip-portfolio/
 │   ├── Resume.pdf
 │   └── ... (section backgrounds, certificates & media assets)
 └── package.json
+
+---
+
+## 💻 Local Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone [https://github.com/Ratnadip143/ratnadip-portfolio.git](https://github.com/Ratnadip143/ratnadip-portfolio.git)
+   cd ratnadip-portfolio
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:3000` in your browser to view it locally.
+
+---
+
+<div align="center">
+
+Built with ❤️ by **[Ratnadip Roy](https://github.com/Ratnadip143)**
+
+</div>
