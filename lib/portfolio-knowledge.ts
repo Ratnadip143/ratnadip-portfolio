@@ -4,10 +4,42 @@ Name: Ratnadip Roy.
 Role: Student and aspiring software developer.
 
 EDUCATION
-Institution: Lovely Professional University (LPU).
-Degree: B.Tech in Computer Science and Engineering.
+
+1. Bachelor of Technology (B.Tech)
+Institution: Lovely Professional University, Punjab.
+Degree: Computer Science and Engineering.
 Specialization: Cloud Computing and Generative AI.
+Duration: 2025 – 2029.
 Current year: Second year.
+
+Relevant Coursework:
+- Cloud Computing
+- Generative AI
+- Database Management Systems
+- Data Structures & Algorithms
+- Object-Oriented Programming
+- Software Engineering
+
+Areas of Interest:
+- Artificial Intelligence
+- Cloud Computing
+- Full Stack Development
+- Internet of Things (IoT)
+- Software Engineering
+- Problem Solving
+
+2. Higher Secondary Education
+School: Techno India Group Public School.
+Stream: Science.
+Duration: 2023 – 2025.
+Academic period: May 2024 – March 2025.
+Percentage: 75.0%.
+
+3. Secondary Education
+School: St. Paul's School.
+Duration: 2022 – 2023.
+Academic period: May 2022 – March 2023.
+Percentage: 89.41%.
 
 PROJECTS
 
