@@ -1251,7 +1251,6 @@ className="group relative w-full max-w-full overflow-hidden rounded-3xl border b
     </div>
 </motion.section>
 
-
 <motion.section
   id="projects"
   className="py-24 w-full max-w-6xl"
@@ -1264,193 +1263,193 @@ className="group relative w-full max-w-full overflow-hidden rounded-3xl border b
     Projects
   </h2>
 
-  <div className="flex justify-center">
+  <div className="grid grid-cols-1 gap-8">
+    {projects.map((project, index) => {
+      const technologies = Array.isArray(project.technologies)
+        ? project.technologies
+        : (project.technologies || "")
+            .split(",")
+            .map((tech: string) => tech.trim())
+            .filter(Boolean);
 
-<motion.div
-onClick={() => setSelectedProject({
-    title: "AgroTech Smart Farming Dashboard",
-    images: [
-      "/projects/agrotech.png"
-    ],
-    description:
-      "AI-powered smart farming platform featuring disease detection, seed requirement calculator, moisture monitoring, Firebase integration and ESP32 support.",
-    technologies: [
-      "React",
-      "Firebase",
-      "ESP32",
-      "AI",
-      "Tailwind"
-    ],
-    github: "https://github.com/Ratnadip143/AgroTech-v1",
-    demo: "https://agrotech-v1.vercel.app/"
-  })}
-  onMouseMove={handleCardMove}
-  onMouseLeave={resetCard}
-  animate={{
-    rotateX: cardRotate.x,
-    rotateY: cardRotate.y,
-  }}
-  initial={{ opacity: 0, y: 40 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true }}
-  whileHover={{
-    y: -12,
-    scale: 1.04,
-  }}
-  transition={{
-    type: "spring",
-    stiffness: 280,
-    damping: 18,
-  }}
-  style={{
-    transformStyle: "preserve-3d",
-  }}
-className="
-  relative group w-full max-w-5xl
-  bg-gradient-to-br from-white/[0.08] via-white/[0.04] to-emerald-500/[0.05]
-  p-5 md:p-7 rounded-3xl
-  border border-emerald-400/30
-  hover:border-emerald-400/70
-  shadow-[0_0_40px_rgba(16,185,129,0.12)]
-  hover:shadow-[0_0_60px_rgba(16,185,129,0.22)]
-  transition-all duration-500
-">
+      const image = project.imageURL || "/projects/agrotech.png";
 
-<div className="absolute top-4 right-4 z-20">
- <motion.span
-  animate={{
-    scale: [1, 1.06, 1],
-  }}
-  transition={{
-    duration: 2,
-    repeat: Infinity,
-    ease: "easeInOut",
-  }}
-  className="px-3 py-1 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-xs font-bold shadow-lg"
->
-  ⭐ Featured
-</motion.span>
-</div>
-<motion.img
-  src="/projects/agrotech.png"
-  alt="AgroTech Smart Farming Dashboard"
-  className="w-full h-48 object-contain bg-white rounded-xl mb-4 p-4"
-whileHover={{
-  scale: 1.05,
-  rotateX: 6,
-  rotateY: -6,
-  y: -4,
-  filter: `
-  drop-shadow(0 0 18px rgba(16,185,129,0.45))
-  drop-shadow(0 10px 30px rgba(16,185,129,0.30))
-`,
-}}
-  transition={{
-    type: "spring",
-    stiffness: 260,
-    damping: 18,
-  }}
-/>
+      return (
+        <motion.div
+          key={project.id || index}
+          onClick={() =>
+            setSelectedProject({
+              title: project.title,
+              images: [image],
+              description: project.description,
+              technologies,
+              github: project.github || "",
+              demo: (project.liveDemo || "").trim(),
+            })
+          }
+          onMouseMove={handleCardMove}
+          onMouseLeave={resetCard}
+          animate={{
+            rotateX: cardRotate.x,
+            rotateY: cardRotate.y,
+          }}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          whileHover={{
+            y: -12,
+            scale: 1.04,
+          }}
+          transition={{
+            type: "spring",
+            stiffness: 280,
+            damping: 18,
+          }}
+          style={{
+            transformStyle: "preserve-3d",
+          }}
+          className="
+            relative group w-full max-w-5xl mx-auto
+            bg-gradient-to-br from-white/[0.08] via-white/[0.04] to-emerald-500/[0.05]
+            p-5 md:p-7 rounded-3xl
+            border border-emerald-400/30
+            hover:border-emerald-400/70
+            shadow-[0_0_40px_rgba(16,185,129,0.12)]
+            hover:shadow-[0_0_60px_rgba(16,185,129,0.22)]
+            transition-all duration-500
+          "
+        >
+          {index === 0 && (
+            <div className="absolute top-4 right-4 z-20">
+              <motion.span
+                animate={{ scale: [1, 1.06, 1] }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="px-3 py-1 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-xs font-bold shadow-lg"
+              >
+                ⭐ Featured
+              </motion.span>
+            </div>
+          )}
 
-<motion.div
-  className="pointer-events-none absolute top-0 -left-full h-full w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-  whileHover={{
-    left: "150%",
-  }}
-  transition={{
-    duration: 0.8,
-    ease: "easeInOut",
-  }}
-/>
+          <motion.img
+            src={image}
+            alt={project.title || "Project image"}
+            className="w-full h-48 object-contain bg-white rounded-xl mb-4 p-4"
+            whileHover={{
+              scale: 1.05,
+              rotateX: 6,
+              rotateY: -6,
+              y: -4,
+              filter: `
+                drop-shadow(0 0 18px rgba(16,185,129,0.45))
+                drop-shadow(0 10px 30px rgba(16,185,129,0.30))
+              `,
+            }}
+            transition={{
+              type: "spring",
+              stiffness: 260,
+              damping: 18,
+            }}
+          />
 
-<div className="pointer-events-none absolute top-6 left-6 right-6 h-48 rounded-xl bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+          <motion.div
+            className="pointer-events-none absolute top-0 -left-full h-full w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+            whileHover={{ left: "150%" }}
+            transition={{
+              duration: 0.8,
+              ease: "easeInOut",
+            }}
+          />
 
-      <h3 className="text-2xl font-semibold mb-3">
-        AgroTech Smart Farming Dashboard
-      </h3>
+          <div className="pointer-events-none absolute top-6 left-6 right-6 h-48 rounded-xl bg-gradient-to-t from-black/35 via-transparent to-transparent" />
 
-      <p className="text-gray-400">
-        AI-powered smart farming platform featuring disease detection,
-        seed requirement calculator, moisture monitoring,
-        Firebase integration, and ESP32 support.
-      </p>
+          <h3 className="text-2xl font-semibold mb-3">
+            {project.title}
+          </h3>
 
-<div className="flex flex-wrap gap-2 mt-4 mb-5">
-{["React", "Firebase", "ESP32", "AI", "Tailwind"].map((tech, index) => (
-    <motion.span
-  key={tech}
-  whileHover={{
-    scale: 1.1,
-    y: -2,
-  }}
-  initial={{ opacity: 0, y: 10 }}
-whileInView={{ opacity: 1, y: 0 }}
-viewport={{ once: true }}
-transition={{
-  delay: index * 0.08,
-  type: "spring",
-  stiffness: 300,
-  damping: 18,
-}}
-  className="px-3 py-1 text-xs rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300"
->
-  {tech}
-</motion.span>
-  ))}
-</div>
+          <p className="text-gray-400">
+            {project.description}
+          </p>
 
-<div className="mt-auto pt-6 flex gap-3">
- <motion.a
-  href="https://agrotech-v1.vercel.app"
-  target="_blank"
-  rel="noopener noreferrer"
-  whileHover={{
-    scale: 1.05,
-    y: -2,
-  }}
-  whileTap={{
-    scale: 0.96,
-  }}
-  transition={{
-    type: "spring",
-    stiffness: 300,
-    damping: 18,
-  }}
-  className="px-4 py-2 bg-emerald-500 text-black rounded-lg hover:bg-emerald-400 transition duration-300 h-full flex items-center justify-center"
->
-  🚀 Live Demo
-</motion.a>
+          <div className="flex flex-wrap gap-2 mt-4 mb-5">
+            {technologies.map((tech: string, techIndex: number) => (
+              <motion.span
+                key={`${tech}-${techIndex}`}
+                whileHover={{
+                  scale: 1.1,
+                  y: -2,
+                }}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  delay: techIndex * 0.08,
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 18,
+                }}
+                className="px-3 py-1 text-xs rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300"
+              >
+                {tech}
+              </motion.span>
+            ))}
+          </div>
 
-  <motion.a
-  href="https://github.com/Ratnadip143/Agrotech-v1"
-  target="_blank"
-  rel="noopener noreferrer"
-  whileHover={{
-    scale: 1.05,
-    y: -2,
-  }}
-  whileTap={{
-    scale: 0.96,
-  }}
-  transition={{
-    type: "spring",
-    stiffness: 300,
-    damping: 18,
-  }}
-  className="px-4 py-2 border border-emerald-500 text-emerald-400 rounded-lg hover:bg-emerald-500/20 transition duration-300 h-full flex items-center justify-center gap-2"
->
-  <FaGithub
-    size={20}
-    className="mr-2"
-  />
-  AgroTech GitHub
-</motion.a>
-</div>
-   </motion.div>
+          <div className="mt-auto pt-6 flex flex-wrap gap-3">
+            {project.liveDemo && (
+              <motion.a
+                href={project.liveDemo.trim()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                whileHover={{
+                  scale: 1.05,
+                  y: -2,
+                }}
+                whileTap={{ scale: 0.96 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 18,
+                }}
+                className="px-4 py-2 bg-emerald-500 text-black rounded-lg hover:bg-emerald-400 transition duration-300 flex items-center justify-center"
+              >
+                🚀 Live Demo
+              </motion.a>
+            )}
 
-
+            {project.github && (
+              <motion.a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                whileHover={{
+                  scale: 1.05,
+                  y: -2,
+                }}
+                whileTap={{ scale: 0.96 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 18,
+                }}
+                className="px-4 py-2 border border-emerald-500 text-emerald-400 rounded-lg hover:bg-emerald-500/20 transition duration-300 flex items-center justify-center gap-2"
+              >
+                <FaGithub size={20} />
+                GitHub
+              </motion.a>
+            )}
+          </div>
+        </motion.div>
+      );
+    })}
   </div>
-  </motion.section>
+</motion.section>
 
 <motion.section
   id="experience"
