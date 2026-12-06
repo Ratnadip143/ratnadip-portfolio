@@ -1282,7 +1282,7 @@ onClick={() => setSelectedProject({
       "Tailwind"
     ],
     github: "https://github.com/Ratnadip143/AgroTech-v1",
-    demo: "https://agrotech-9b042.web.app"
+    demo: "https://agrotech-v1.vercel.app/"
   })}
   onMouseMove={handleCardMove}
   onMouseLeave={resetCard}
@@ -1401,7 +1401,7 @@ transition={{
 
 <div className="mt-auto pt-6 flex gap-3">
  <motion.a
-  href="https://agrotech-9b042.web.app"
+  href="https://agrotech-v1.vercel.app"
   target="_blank"
   rel="noopener noreferrer"
   whileHover={{
