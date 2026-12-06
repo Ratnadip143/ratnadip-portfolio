@@ -62,15 +62,6 @@ Technologies:
 - Language detection.
 - Multilingual support for English, Hindi, Punjabi, Bengali, Tamil and Marathi.
 
-3. SIH26187 - Border Surveillance
-Repository: https://github.com/Ratnadip143/SIH26187-Border-Surveillance
-Role: Team Leader/Manager.
-Project focus:
-- Border surveillance system.
-- CCTV-based monitoring.
-- Local network-based architecture.
-- Hardware and software integration.
-Note: Describe this as a project under development, not as a fully completed deployed system.
 
 COMPETITIONS AND ACHIEVEMENTS
 - IIT Roorkee Cognizance 2026, Team Reddix.
