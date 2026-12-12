@@ -2071,7 +2071,25 @@ className="group relative w-full max-w-full overflow-hidden rounded-3xl border b
         3rd Position – Lovely Professional University
       </p>
     </div>
+
+      {/* CELESTA'26 Certificate */}
+<div
+  onClick={() => setSelectedImage("/celesta-2026.jpg")}
+  className="cursor-pointer bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-purple-500 hover:shadow-[0_0_25px_rgba(168,85,247,0.6)] hover:scale-105 transition duration-300"
+>
+  <img
+    src="/celesta-2026.jpg"
+    alt="CELESTA 2026 Certificate"
+    className="w-full h-52 object-cover"
+  />
+  <div className="p-5">
+    <h3 className="text-xl font-semibold">1st Place – Robot War (08 Kg)</h3>
+    <p className="text-gray-400">CELESTA'26, IIT Patna</p>
   </div>
+</div>
+
+  </div>
+
   {/* Hackathons & Competitions */}
 <motion.section
   id="competitions"
@@ -2271,6 +2289,97 @@ className="group relative w-full max-w-full overflow-hidden rounded-3xl border b
     </div>
 </motion.div>
 </div>
+
+{/* CELESTA'26 - IIT Patna */}
+<motion.div
+  initial={{
+    opacity: 0,
+    y: 40,
+    scale: 0.96,
+  }}
+  whileInView={{
+    opacity: 1,
+    y: 0,
+    scale: 1,
+  }}
+  whileHover={{
+    y: -8,
+    scale: 1.02,
+  }}
+  transition={{
+    type: "spring",
+    stiffness: 280,
+    damping: 18,
+  }}
+  viewport={{ once: true }}
+  className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-purple-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.65)] transition-all duration-500"
+>
+  {/* Background */}
+  <motion.div
+    className="absolute inset-0 bg-cover bg-center rounded-2xl"
+    style={{
+      backgroundImage: "url('/competition-celesta-bg.png')",
+      opacity: 0.25,
+      filter: "brightness(1.2)",
+    }}
+    initial={{ scale: 1 }}
+    whileHover={{ scale: 1.08 }}
+    transition={{ duration: 0.6 }}
+  />
+
+  {/* Overlay */}
+  <div className="absolute inset-0 bg-black/55 rounded-2xl" />
+
+  {/* Content */}
+  <div className="relative z-10">
+    <div className="flex justify-between items-center flex-wrap">
+      <div>
+        <h3 className="text-2xl font-bold text-purple-400">
+          CELESTA'26
+        </h3>
+
+        <p className="text-gray-300 mt-2">
+          Indian Institute of Technology (IIT) Patna
+        </p>
+      </div>
+
+      <motion.span
+        animate={{
+          scale: [1, 1.05, 1],
+        }}
+        transition={{
+          duration: 2,
+          repeat: Infinity,
+        }}
+        className="px-4 py-2 rounded-full border border-purple-500 bg-purple-500/20 text-purple-300 shadow-lg shadow-purple-500/30"
+      >
+        2026
+      </motion.span>
+    </div>
+
+    <ul className="mt-6 list-disc pl-6 space-y-3 text-gray-300">
+      <li>
+        🥇 Secured <strong>1st Position</strong> in
+        <strong> Robot War (08 Kg)</strong> at CELESTA'26.
+      </li>
+
+      <li>
+        🤖 Represented <strong>Team Vortex</strong> in the
+        robotics competition.
+      </li>
+
+      <li>
+        🏆 Competed at the technical festival hosted by
+        <strong> IIT Patna</strong>.
+      </li>
+
+      <li>
+        🚀 Demonstrated robotics engineering, teamwork,
+        and technical problem-solving skills.
+      </li>
+    </ul>
+  </div>
+</motion.div>
 </motion.section>
 </motion.section>
 
